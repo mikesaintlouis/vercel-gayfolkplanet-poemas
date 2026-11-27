@@ -1,0 +1,82 @@
+@font-face{font-family:'EB Garamond';src:url('/fonts/EBGaramond.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'EB Garamond';src:url('/fonts/EBGaramond-Italic.ttf') format('truetype');font-weight:100 900;font-style:italic;font-display:swap;}
+@font-face{font-family:'Karla';src:url('/fonts/Karla.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap;}
+
+:root {
+  --ivory: #f7f1e6;
+  --ivory-2: #fffaf1;
+  --ink: #2a1c18;
+  --wine: #5a1e32;
+  --wine-2: #8a3a54;
+  --violet: #6b4c7a;
+  --rule: #e1d3c0;
+  --max: 70rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 100% 0, rgba(107,76,122,.08), transparent 28rem),
+    var(--ivory);
+  color: var(--ink);
+  font-family: "EB Garamond", "Times New Roman", serif;
+  font-size: 1.18rem;
+  line-height: 1.75;
+}
+a { color: var(--wine); }
+a:hover { color: var(--violet); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--wine); color: #fff; padding: .35rem .65rem; }
+.chapbook {
+  background: var(--wine);
+  color: var(--ivory);
+  padding: 1.25rem 1.3rem 1.15rem;
+}
+.chapbook a { color: var(--ivory); }
+.chapbook-inner, .wrap, .pie-inner { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+.marca { font-family: Karla, "Helvetica Neue", sans-serif; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 .4rem; opacity: .86; }
+.marca a { color: inherit; text-decoration: none; }
+.sitio { font-style: italic; font-weight: 500; margin: 0; font-size: clamp(1.45rem, 2.6vw, 2.05rem); }
+nav.menu { display: flex; flex-wrap: wrap; gap: .45rem 1.05rem; margin-top: .85rem; font-family: Karla, sans-serif; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
+nav.menu a { text-decoration: none; border-bottom: 1px solid transparent; }
+nav.menu a:hover, nav.menu a[aria-current="page"] { border-bottom-color: currentColor; }
+.hero, .cuerpo { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; padding: 2.1rem 0 3.1rem; }
+.kicker { font-family: Karla, sans-serif; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--violet); margin: 0 0 .55rem; }
+h1 { font-size: clamp(2.05rem, 5vw, 3.3rem); font-weight: 500; font-style: italic; margin: 0 0 1rem; line-height: 1.15; }
+h2 { font-size: 1.5rem; color: var(--wine); font-weight: 500; margin: 2.1rem 0 .7rem; }
+.lead { font-size: 1.28rem; max-width: 40rem; color: #47352f; }
+.rejilla, .lista-archivo, .cartelera {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: .9rem;
+  list-style: none; margin: 1.15rem 0 0; padding: 0;
+}
+.tarjeta, .lista-archivo a, .ficha-mini {
+  background: var(--ivory-2);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.05rem 1.15rem;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0 1.1rem 0 1.1rem;
+}
+.tarjeta:hover, .lista-archivo a:hover { border-color: var(--wine-2); box-shadow: 0 8px 0 -6px var(--violet); }
+.chip, .dato, .tarjeta .meta { font-family: Karla, sans-serif; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--violet); }
+.escenario { display: grid; gap: 1.5rem; }
+@media (min-width: 880px) { .escenario { grid-template-columns: 1.1fr .9fr; } }
+.player { position: relative; aspect-ratio: 16/9; background: #1a1014; border-radius: 0 1.2rem 0 0; overflow: hidden; }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.acotacion { background: #f1e4ef; padding: 1rem 1.1rem; color: #432838; border-left: 2px solid var(--violet); font-style: italic; }
+blockquote.verso {
+  margin: 1.1rem 0;
+  padding: 0 0 0 1rem;
+  border-left: 2px solid var(--wine);
+  font-size: 1.28rem;
+  color: var(--wine);
+  font-style: italic;
+}
+.paginacion { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: Karla, sans-serif; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+footer.pie { background: #2a1c18; color: #f0e4d6; padding: 2rem 0 2.5rem; font-size: 1rem; }
+footer.pie a { color: #efc3d0; }
+.crumb { font-family: Karla, sans-serif; font-size: .8rem; color: #6a564c; }
+.faq details { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; color: var(--wine); font-style: italic; }
